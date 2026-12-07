@@ -66,7 +66,7 @@ class OverlayController(
     // Ignore a Back press in the first moment after opening (a stray key event
     // from the Home long-press could otherwise close the overlay at once).
     private val root = OverlayRoot(ctx) {
-        if (SystemClock.uptimeMillis() - shownAt > 1000) dismiss()
+        if (SystemClock.uptimeMillis() - shownAt > 1500) dismiss("Back button") else toast("(ignored an early Back)")
     }
     private val selection = SelectionView(ctx, screenshot) { onSelected(it) }
     private val panel: View = LayoutInflater.from(ctx).inflate(R.layout.overlay_panel, root, false)
@@ -88,7 +88,7 @@ class OverlayController(
         closeBtn.setBackgroundResource(R.drawable.close_bg)
         closeBtn.setColorFilter(Color.WHITE)
         closeBtn.contentDescription = "Close"
-        closeBtn.setOnClickListener { dismiss() }
+        closeBtn.setOnClickListener { dismiss("close button") }
         val size = dp(44)
         root.addView(
             closeBtn,
@@ -139,12 +139,33 @@ class OverlayController(
         }
         shownAt = SystemClock.uptimeMillis()
         wm.addView(root, lp)
+        // Some phones (e.g. Realme/ColorOS after the Home long-press) remove overlay
+        // windows on their own. If that happens, put the overlay back.
+        root.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) = Unit
+            override fun onViewDetachedFromWindow(v: View) {
+                if (closed || reattachCount >= 3) return
+                reattachCount++
+                toast("(screen was closed by the system, reopening)")
+                main.postDelayed({
+                    if (!closed && root.parent == null) {
+                        runCatching { wm.addView(root, lp) }.onFailure { dismiss("system: ${it.message}") }
+                    }
+                }, 250)
+            }
+        })
         root.requestFocus()
     }
 
-    fun dismiss() {
+    private var reattachCount = 0
+
+    private fun toast(msg: String) = Toast.makeText(service, msg, Toast.LENGTH_LONG).show()
+
+    fun dismiss(reason: String = "other") {
         if (closed) return
         closed = true
+        // Debug help: say why it closed if that happens within 5 s of opening.
+        if (SystemClock.uptimeMillis() - shownAt < 5000) toast("Circle to Claude closed: $reason")
         hideKeyboard()
         runCatching { wm.removeView(root) }
         onClosed()
@@ -278,7 +299,7 @@ class OverlayController(
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
             }
 
-            dismiss()
+            dismiss("sent to Claude app")
             try {
                 service.startActivity(Intent(send).setPackage(CLAUDE_PACKAGE))
             } catch (e: ActivityNotFoundException) {
