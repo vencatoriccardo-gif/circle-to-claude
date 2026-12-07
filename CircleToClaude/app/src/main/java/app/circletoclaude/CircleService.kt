@@ -58,7 +58,7 @@ class CircleService : AccessibilityService() {
 
     private fun cleanup() {
         instance = null
-        overlay?.dismiss()
+        overlay?.dismiss("service stopped")
         overlay = null
         buttonCallback?.let { accessibilityButtonController.unregisterAccessibilityButtonCallback(it) }
         buttonCallback = null
@@ -69,8 +69,11 @@ class CircleService : AccessibilityService() {
         overlay?.let {
             // Ignore a second trigger right after opening (e.g. the Home long-press
             // firing twice), otherwise the overlay would close immediately.
-            if (SystemClock.uptimeMillis() - openedAt < 1500) return
-            it.dismiss()
+            if (SystemClock.uptimeMillis() - openedAt < 1500) {
+                toast("(ignored a repeated trigger)")
+                return
+            }
+            it.dismiss("triggered again")
             return
         }
         if (capturing) return
