@@ -25,6 +25,6 @@ class AssistActivity : Activity() {
         // Give the system a moment to remove this (invisible) screen before the screenshot.
         Handler(Looper.getMainLooper()).postDelayed({
             CircleService.instance?.startCapture(fromShade = false)
-        }, 300)
+        }, 600)
     }
 }
