@@ -48,3 +48,12 @@ jobs:
           cd out && git init -q -b prova-risultati && git add -A
           git -c user.name=prova -c user.email=prova@users.noreply.github.com commit -qm "Risultati prova ${{ github.run_number }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prova-risultati
+      - name: Sources
+        if: success()
+        run: |
+          rm -rf PandaLens prova && unzip -q PandaLens.zip 'PandaLens/*'
+          mv PandaLens/README.md README.md
+          git rm -rq --ignore-unmatch CircleToClaude CircleToClaude.zip PandaLens.zip
+          git add PandaLens README.md
+          git -c user.name=prova -c user.email=prova@users.noreply.github.com commit -qm "Panda Lens: new look, voice questions, Home button"
+          git push -qf origin HEAD:refs/heads/panda-lens-finale
