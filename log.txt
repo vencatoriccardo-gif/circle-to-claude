@@ -1,0 +1,46 @@
+== screen 1080x2280
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.circletoclaude/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.circletoclaude/.MainActivity
+TotalTime: 2867
+WaitTime: 2873
+Complete
+== 10 after hold Home:  mResumedActivity: ActivityRecord{c157a6a u0 com.android.settings/.homepage.SettingsHomepageActivity t11}
+== 10 pauses below: []
+01-01 17:03:47.425  2951  2951 I PandaLens: drawing
+01-01 17:04:08.505  2951  2951 W PandaLens: speech error 6
+01-01 17:04:02.204  1988  1988 I GRecognitionServiceImpl: #startListening [en-US]
+01-01 17:04:08.505  2951  2951 W PandaLens: speech error 6
+== 20 after hold Home:  mResumedActivity: ActivityRecord{c157a6a u0 com.android.settings/.homepage.SettingsHomepageActivity t11}
+== 20 pauses below: []
+01-01 17:04:25.808  2951  2951 I PandaLens: drawing
+01-01 17:04:41.406  2951  2951 W PandaLens: speech error 6
+01-01 17:04:36.246  1988  1988 I GRecognitionServiceImpl: #startListening [en-US]
+01-01 17:04:41.406  2951  2951 W PandaLens: speech error 6
+== control, old way, pauses: [01-01 17:04:56.830   493  1642 I wm_pause_activity: [0,202734186,com.android.settings/.homepage.SettingsHomepageActivity,userLeaving=true]
+01-01 17:04:56.833  1173  1173 I wm_on_paused_called: [202734186,com.android.settings.homepage.SettingsHomepageActivity,performPause]
+01-01 17:04:56.880   493  2594 I wm_pause_activity: [0,82810097,app.circletoclaude/.AssistActivity,userLeaving=false]]
+== share: cmp=android/com.android.internal.app.ChooserActivity
+== pid before kill: 2951
+== pid after: 7389; top:  mResumedActivity: ActivityRecord{c157a6a u0 com.android.settings/.homepage.SettingsHomepageActivity t11}
+== no accessibility, top:  mResumedActivity: ActivityRecord{c157a6a u0 com.android.settings/.homepage.SettingsHomepageActivity t11}
+== pauses below: []
+== top:  mResumedActivity: ActivityRecord{84505ab u0 android/com.android.internal.app.ChooserActivity t14}
+01-01 17:05:48.796  7389  7389 I PandaLens: accessibility service not available, asking the system for the screenshot
+01-01 17:05:53.991  7389  7389 I PandaLens: drawing
+01-01 17:06:09.925  7389  7389 W PandaLens: speech error 6
+01-01 17:06:20.571  7389  7389 I PandaLens: closed: sent to Claude app
+== closed, top:  mResumedActivity: ActivityRecord{c157a6a u0 com.android.settings/.homepage.SettingsHomepageActivity t11}
+Performing Streamed Install
+Success
+01-01 17:05:48.796  7389  7389 I PandaLens: accessibility service not available, asking the system for the screenshot
+01-01 17:05:53.991  7389  7389 I PandaLens: drawing
+01-01 17:06:09.925  7389  7389 W PandaLens: speech error 6
+01-01 17:06:20.571  7389  7389 I PandaLens: closed: sent to Claude app
+01-01 17:06:28.463  7389  7389 I PandaLens: accessibility service not available, asking the system for the screenshot
+01-01 17:06:33.137  7389  7389 I PandaLens: closed: Back button
+01-01 17:06:54.791  8111  8111 I PandaLens: drawing
+== crash lines: 0
