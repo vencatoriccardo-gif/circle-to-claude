@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Panda Lens</string>
+    <string name="service_label">Panda Lens</string>
+    <string name="tile_label">Panda Lens</string>
+    <string name="service_description">Cerchia qualsiasi cosa sullo schermo e chiedila a Claude. Lo schermo viene fotografato solo quando avvii tu Panda Lens, e parte solo quello che cerchi.</string>
+</resources>

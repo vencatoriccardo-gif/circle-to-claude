@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:id="@+id/sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:background="@drawable/sheet_bg"
+        android:clickable="true"
+        android:elevation="12dp"
+        android:focusable="false"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp">
+
+        <!-- What was circled -->
+        <LinearLayout
+            android:id="@+id/head"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/thumb"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/thumb_bg"
+                android:contentDescription="Parte cerchiata"
+                android:scaleType="centerCrop" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Cosa vuoi sapere?"
+                    android:textColor="@color/ink"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:textColor="@color/ink_soft"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Conversation (only with an API key) -->
+        <app.circletoclaude.MaxHeightScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/chat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </app.circletoclaude.MaxHeightScrollView>
+
+        <LinearLayout
+            android:id="@+id/chips"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/copy"
+                style="@style/Chip"
+                android:text="Copia" />
+
+            <Button
+                android:id="@+id/open_app"
+                style="@style/Chip"
+                android:text="Continua nell’app Claude" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/input"
+            style="@style/Field"
+            android:background="@drawable/ask_bg"
+            android:hint="Scrivi la tua domanda…"
+            android:imeOptions="actionSend"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLines="4"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="17sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/talk"
+                style="@style/BigAction"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/btn_tonal">
+
+                <ImageView
+                    android:id="@+id/talk_icon"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_mic"
+                    android:tint="@color/on_lav_c" />
+
+                <app.circletoclaude.VoiceWaveView
+                    android:id="@+id/wave"
+                    android:layout_width="34dp"
+                    android:layout_height="26dp"
+                    android:layout_marginStart="10dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/talk_text"
+                    style="@style/BigActionText"
+                    android:text="Parla"
+                    android:textColor="@color/on_lav_c" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/send"
+                style="@style/BigAction"
+                android:background="@drawable/btn_primary">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_send"
+                    android:tint="@color/on_primary" />
+
+                <TextView
+                    style="@style/BigActionText"
+                    android:text="Invia"
+                    android:textColor="@color/on_primary" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- The panda looks over the edge: its paws rest on the sheet -->
+    <ImageView
+        android:id="@+id/peek"
+        android:layout_width="120dp"
+        android:layout_height="69dp"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="24dp"
+        android:elevation="14dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/panda_peek" />
+</FrameLayout>
