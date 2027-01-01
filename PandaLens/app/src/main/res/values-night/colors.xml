@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0F1514</color>
+    <color name="ink">#DEE4E2</color>
+    <color name="ink_soft">#BEC9C6</color>
+    <color name="outline">#899390</color>
+    <color name="line">#3F4947</color>
+    <color name="c0">#1B2120</color>
+    <color name="c2">#252B2A</color>
+    <color name="primary">#8FD3C9</color>
+    <color name="on_primary">#00332F</color>
+    <color name="lav_c">#463D63</color>
+    <color name="on_lav_c">#E7E0FA</color>
+    <color name="teal_a">#76C6BC</color>
+    <color name="lav_a">#B6A4EA</color>
+    <color name="teal_panel">#162220</color>
+    <color name="lav_panel">#1B1A24</color>
+    <color name="amber_panel">#221E15</color>
+    <color name="sky_panel">#151B23</color>
+    <color name="coral_b">#4A2620</color>
+    <color name="coral_t">#FFCFC4</color>
+    <color name="coral_a">#F0A08E</color>
+    <color name="amber_b">#3F3418</color>
+    <color name="amber_t">#F3DC9C</color>
+    <color name="sage_b">#213520</color>
+    <color name="sage_t">#C3E6BD</color>
+    <color name="sky_b">#1C2F40</color>
+    <color name="sky_t">#C4DFF6</color>
+    <color name="head_a">#15211F</color>
+    <color name="head_b">#171D27</color>
+    <color name="head_c">#1C1A26</color>
+</resources>

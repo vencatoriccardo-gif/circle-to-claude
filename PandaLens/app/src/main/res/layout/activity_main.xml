@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:id="@+id/page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="28dp">
+
+        <!-- Header: Panda [panda] Lens -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="118dp"
+            android:contentDescription="Panda Lens">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="106dp"
+                android:background="@drawable/header_bg" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:orientation="horizontal"
+                android:paddingBottom="2dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="-16dp"
+                    android:layout_marginBottom="26dp"
+                    android:text="Panda"
+                    android:textColor="@color/ink"
+                    android:textSize="32sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="128dp"
+                    android:layout_height="74dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/panda_peek" />
+
+                <TextView
+                    android:id="@+id/word2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-16dp"
+                    android:layout_marginBottom="26dp"
+                    android:text="Lens"
+                    android:textColor="@color/teal_a"
+                    android:textSize="32sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Status -->
+        <LinearLayout
+            android:id="@+id/status_card"
+            style="@style/Card"
+            android:backgroundTint="@color/coral_b">
+
+            <TextView
+                android:id="@+id/status_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/coral_t"
+                android:textSize="22sp" />
+
+            <TextView
+                android:id="@+id/status_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/coral_t"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- 1 -->
+        <LinearLayout
+            style="@style/Card"
+            android:backgroundTint="@color/teal_panel">
+
+            <LinearLayout style="@style/CardHead">
+
+                <TextView
+                    android:id="@+id/badge1"
+                    style="@style/Badge"
+                    android:text="1" />
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="Accendila" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/CardText"
+                android:text="Tocca il pulsante, cerca Panda Lens tra le app scaricate e attivala." />
+
+            <Button
+                android:id="@+id/enable"
+                style="@style/Btn"
+                android:text="Apri Accessibilità" />
+
+            <LinearLayout
+                android:id="@+id/restricted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/CardText"
+                    android:text="Se Android dice che l’impostazione è limitata: apri Info app, tocca ⋮ in alto e scegli “Consenti impostazioni con limitazioni”." />
+
+                <Button
+                    android:id="@+id/app_info"
+                    style="@style/Btn.Outline"
+                    android:text="Info app" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 2 -->
+        <LinearLayout
+            style="@style/Card"
+            android:backgroundTint="@color/lav_panel">
+
+            <LinearLayout style="@style/CardHead">
+
+                <TextView
+                    android:id="@+id/badge2"
+                    style="@style/Badge"
+                    android:text="2" />
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="Mettila sul tasto Home" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/CardText"
+                android:text="Scegli Panda Lens come app di assistenza digitale. Poi basta tenere premuto Home." />
+
+            <Button
+                android:id="@+id/assistant"
+                style="@style/Btn"
+                android:text="Scegli l’assistente" />
+
+            <Button
+                android:id="@+id/add_tile"
+                style="@style/Btn.Outline"
+                android:text="Aggiungi il riquadro rapido"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- 3 -->
+        <LinearLayout
+            style="@style/Card"
+            android:backgroundTint="@color/amber_panel">
+
+            <LinearLayout style="@style/CardHead">
+
+                <TextView
+                    android:id="@+id/badge3"
+                    style="@style/Badge"
+                    android:text="3" />
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="Fai le domande a voce" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/CardText"
+                android:text="Serve il microfono. Panda Lens ti ascolta solo quando tocchi Parla." />
+
+            <Button
+                android:id="@+id/mic"
+                style="@style/Btn"
+                android:text="Consenti il microfono" />
+        </LinearLayout>
+
+        <!-- API key -->
+        <LinearLayout
+            style="@style/Card"
+            android:backgroundTint="@color/sky_panel">
+
+            <LinearLayout style="@style/CardHead">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="Risposte sopra lo schermo" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/CardText"
+                android:text="Facoltativo. Con una chiave API la risposta compare subito sopra quello che stai guardando. Senza chiave si apre l’app Claude.\n\nLa chiave si crea su console.anthropic.com e si paga a parte dall’abbonamento." />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:labelFor="@+id/api_key"
+                android:text="Chiave API" />
+
+            <EditText
+                android:id="@id/api_key"
+                style="@style/Field"
+                android:hint="sk-ant-…"
+                android:inputType="textPassword" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:labelFor="@+id/model"
+                android:text="Modello" />
+
+            <EditText
+                android:id="@id/model"
+                style="@style/Field"
+                android:inputType="text" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:labelFor="@+id/prompt"
+                android:text="Domanda usata se non scrivi niente" />
+
+            <EditText
+                android:id="@id/prompt"
+                style="@style/Field"
+                android:inputType="textCapSentences|textMultiLine" />
+
+            <Button
+                android:id="@+id/save"
+                style="@style/Btn"
+                android:text="Salva" />
+        </LinearLayout>
+    </LinearLayout>
+    </ScrollView>
+
+    <!-- Same gradient as the header, behind the status bar -->
+    <View
+        android:id="@+id/top_strip"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@drawable/strip_bg" />
+</FrameLayout>
