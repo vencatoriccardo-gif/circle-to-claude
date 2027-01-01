@@ -19,7 +19,14 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Build
-        run: set -o pipefail; gradle assembleDebug --console=plain 2>&1 | tee ../out/build.txt
+        run: |
+          set -o pipefail
+          gradle assembleDebug --console=plain 2>&1 | tee ../out/build.txt
+          cp app/build/outputs/apk/debug/app-debug.apk ../main.apk
+          sed -i 's#https://api.anthropic.com#http://10.0.2.2:8000#' app/src/main/java/app/circletoclaude/ClaudeClient.kt
+          sed -i 's#<application#<application android:usesCleartextTraffic="true"#' app/src/main/AndroidManifest.xml
+          gradle assembleDebug --console=plain 2>&1 | tail -5
+          cp app/build/outputs/apk/debug/app-debug.apk ../finta.apk
         shell: bash
         working-directory: PandaLens
       - name: KVM
