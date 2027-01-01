@@ -1,30 +1,22 @@
 package app.circletoclaude
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 
 /**
- * Opened when you hold the Home button, once Circle to Claude is chosen as the
- * default digital assistant app. Starts circling right away; if the
- * accessibility service isn't on yet, opens the setup screen instead.
+ * Invisible screen that starts circling. Used by the tile when the service is
+ * asleep, and as a fallback for the Home button. Normally the Home button goes
+ * through [CircleAssistService], because opening a screen (even an invisible
+ * one) makes apps like YouTube shrink their video to picture-in-picture.
  */
 class AssistActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (CircleService.instance == null) {
-            startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        // The delay gives the system time to remove this screen before the screenshot.
+        CircleStarter.start(this, captureDelayMs = 600) {
             finish()
-            return
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
         }
-        finish()
-        @Suppress("DEPRECATION")
-        overridePendingTransition(0, 0)
-        // Give the system a moment to remove this (invisible) screen before the screenshot.
-        Handler(Looper.getMainLooper()).postDelayed({
-            CircleService.instance?.startCapture(fromShade = false)
-        }, 600)
     }
 }

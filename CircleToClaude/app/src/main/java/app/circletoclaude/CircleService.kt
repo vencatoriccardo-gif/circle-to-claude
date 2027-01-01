@@ -2,12 +2,15 @@ package app.circletoclaude
 
 import android.accessibilityservice.AccessibilityButtonController
 import android.accessibilityservice.AccessibilityService
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.provider.Settings
 import android.view.Display
 import android.view.accessibility.AccessibilityEvent
 import android.widget.Toast
@@ -23,6 +26,16 @@ class CircleService : AccessibilityService() {
         @Volatile
         var instance: CircleService? = null
             private set
+
+        /** True if the service is switched on in Accessibility settings, even if not connected yet. */
+        fun isEnabled(context: Context): Boolean {
+            val enabled = Settings.Secure.getString(
+                context.contentResolver,
+                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+            ) ?: return false
+            val me = ComponentName(context, CircleService::class.java)
+            return enabled.split(':').any { ComponentName.unflattenFromString(it) == me }
+        }
     }
 
     private val main = Handler(Looper.getMainLooper())
